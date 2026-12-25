@@ -1,0 +1,28 @@
+# Secrets - never upload API keys
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# React and Node.js
+node_modules/
+dist/
+.vite/
+
+# Local storage and databases
+backend/storage/
+*.db
+*.sqlite
+*.sqlite3
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
