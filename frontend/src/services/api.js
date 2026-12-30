@@ -1,4 +1,6 @@
-const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '')
+const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8000')
+  .trim()
+  .replace(/\/+$/, '')
 
 async function parseResponse(response) {
   const contentType = response.headers.get('content-type') || ''
@@ -72,7 +74,7 @@ export function uploadDocumentWithProgress({
     })
 
     xhr.addEventListener('error', () => {
-      reject(new Error('Could not reach the backend server. Make sure FastAPI is running on port 8000.'))
+      reject(new Error(`Could not reach the backend server at ${API_BASE}.`))
     })
 
     xhr.addEventListener('abort', () => {

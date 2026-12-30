@@ -94,23 +94,37 @@ function Workspace() {
   const [editProjectClient, setEditProjectClient] = useState('')
 
   const loadWorkspaceBootstrap = useCallback(async () => {
-    try {
-      const [health, projectsRes] = await Promise.all([api.getHealth(), api.listProjects()])
-      setBackendStatus('online')
-      setAiStatus({
-        configured: Boolean(health.ai_configured),
-        model: health.ai_model || '',
-        message: health.ai_message || '',
-      })
-      const list = projectsRes.projects || []
-      setProjects(list)
-      setGlobalError('')
-      return list
-    } catch (err) {
-      setBackendStatus('offline')
-      setGlobalError(err.message || 'Backend server is unreachable on http://localhost:8000.')
-      return []
+    const maxAttempts = 3
+    let lastError = null
+
+    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+      try {
+        const [health, projectsRes] = await Promise.all([api.getHealth(), api.listProjects()])
+        setBackendStatus('online')
+        setAiStatus({
+          configured: Boolean(health.ai_configured),
+          model: health.ai_model || '',
+          message: health.ai_message || '',
+        })
+        const list = projectsRes.projects || []
+        setProjects(list)
+        setGlobalError('')
+        return list
+      } catch (err) {
+        lastError = err
+        // Render free-tier cold starts can drop the first connection; retry idempotent boot reads.
+        if (attempt < maxAttempts && !err?.status) {
+          setBackendStatus('waking')
+          await new Promise((resolve) => setTimeout(resolve, attempt * 2000))
+          continue
+        }
+        break
+      }
     }
+
+    setBackendStatus('offline')
+    setGlobalError(lastError?.message || `Backend server is unreachable at ${api.baseUrl}.`)
+    return []
   }, [])
 
   const refreshAiStatus = useCallback(async () => {
@@ -370,6 +384,8 @@ function Workspace() {
                 <span className="status-label">
                   {backendStatus === 'checking'
                     ? 'Connecting...'
+                    : backendStatus === 'waking'
+                    ? 'Waking backend...'
                     : backendStatus === 'offline'
                     ? 'Backend Offline'
                     : aiStatus.configured

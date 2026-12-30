@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
-from .config import MAX_UPLOAD_SIZE_MB, get_cors_origins
+from .config import DEFAULT_CORS_ORIGIN_REGEX, MAX_UPLOAD_SIZE_MB, get_cors_origins
 from .database import db_session, init_db
 from .gemini_client import get_ai_status
 from .routes import documents as document_routes
@@ -33,6 +33,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=get_cors_origins(),
+    allow_origin_regex=DEFAULT_CORS_ORIGIN_REGEX,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

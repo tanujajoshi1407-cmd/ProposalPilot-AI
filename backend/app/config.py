@@ -28,14 +28,18 @@ DEFAULT_CORS_ORIGINS = [
     "http://127.0.0.1:5173",
     "http://localhost:4173",
     "http://127.0.0.1:4173",
+    "https://proposal-pilot-ai-ten.vercel.app",
 ]
+
+# Tightly scoped regex allowing this project's own Vercel preview deployments.
+DEFAULT_CORS_ORIGIN_REGEX = r"^https://proposal-pilot-ai(-[a-z0-9-]+)?\.vercel\.app$"
 
 
 def get_cors_origins() -> list[str]:
     raw = os.getenv("CORS_ORIGINS", "").strip()
     if not raw:
         return list(DEFAULT_CORS_ORIGINS)
-    origins = [origin.strip() for origin in raw.split(",") if origin.strip()]
+    origins = [origin.strip().rstrip("/") for origin in raw.split(",") if origin.strip()]
     return origins or list(DEFAULT_CORS_ORIGINS)
 
 
