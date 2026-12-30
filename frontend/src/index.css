@@ -1,0 +1,197 @@
+/* ==========================================================================
+   PROPOSALPILOT AI — DESIGN TOKENS & BASE SYSTEM
+   Brand Identity: Intelligence in Motion
+   ========================================================================== */
+
+:root {
+  /* Core Brand Palette (Preserved Foundation) */
+  --magnetic-red: #c91832;
+  --magnetic-red-deep: #961024;
+  --soft-red: #f16b78;
+  --light-red: #f16b78;
+  --teal: #159b88;
+  --teal-bright: #24c2ab;
+  --teal-deep: #0c6e60;
+  --amber: #f08a28;
+  --amber-deep: #a35309;
+  --golden-yellow: #f5c842;
+  --yellow: #f5c842;
+  --warm-paper: #f5ede7;
+  --paper-pure: #fffdfb;
+  --paper-tint: #efe3da;
+  --paper-line: rgba(33, 25, 29, 0.11);
+  --deep-bg: #21191d;
+  --ink: #21191d;
+  --ink-soft: #4e3f45;
+  --ink-muted: #705f66;
+
+  /* Dark Atmospheric Surfaces */
+  --surface-void: #171114;
+  --surface-glass: rgba(255, 248, 243, 0.055);
+  --surface-glass-strong: rgba(255, 248, 243, 0.095);
+  --surface-glass-border: rgba(255, 248, 243, 0.13);
+  --surface-glass-highlight: rgba(255, 248, 243, 0.24);
+  --text-light: #fff8f3;
+  --text-light-soft: #dccfd3;
+  --text-light-muted: #ab989f;
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', 'Outfit', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Elevation & Depth */
+  --shadow-paper-sm: 0 8px 24px rgba(33, 25, 29, 0.07);
+  --shadow-paper-md: 0 18px 46px rgba(33, 25, 29, 0.11);
+  --shadow-paper-lg: 0 32px 90px rgba(18, 11, 15, 0.28);
+  --shadow-dark-lg: 0 28px 80px rgba(0, 0, 0, 0.45);
+  --glow-red: 0 16px 50px rgba(201, 24, 50, 0.34);
+  --glow-teal: 0 16px 46px rgba(21, 155, 136, 0.28);
+  --glow-amber: 0 16px 46px rgba(240, 138, 40, 0.28);
+  --glow-yellow: 0 16px 46px rgba(245, 200, 66, 0.28);
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-pill: 999px;
+
+  /* Motion Curves */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-liquid: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Runtime Parallax CSS Vars */
+  --scroll-y: 0;
+  --scroll-p: 0;
+  --pointer-x: 0;
+  --pointer-y: 0;
+
+  font-family: var(--font-body);
+  color: var(--text-light);
+  background: var(--deep-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  scroll-behavior: smooth;
+  background: var(--deep-bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--deep-bg);
+  color: var(--text-light);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+code,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--golden-yellow);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: #fff;
+  background: var(--magnetic-red);
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Subtle Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(33, 25, 29, 0.08);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(112, 95, 102, 0.42);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 24, 50, 0.65);
+}
+
+/* Accessibility skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--golden-yellow);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Respect Reduced Motion Globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
